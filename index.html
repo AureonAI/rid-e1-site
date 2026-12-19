@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RID-E1 — Registro Imutável de Decisão para Regulação de Sinistros</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --ink: #0f172a; --muted: #475569;
+      --line: #cbd5e1; --accent: #0f3d5e; --accent-soft: #e0f2fe;
+      --ok-bg: #ecfdf5; --ok-ink: #065f46; --warn-bg: #fffbeb;
+      --warn-border: #d97706; --warn-ink: #78350f; --danger-bg: #fef2f2; --danger-ink: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; font-size: 15px; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 32px 24px 56px; }
+    header.hero { background: var(--ink); color: #f8fafc; padding: 36px 32px; border-radius: 12px; margin-bottom: 24px; }
+    .eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #93c5fd; font-weight: 700; margin-bottom: 8px; }
+    header.hero h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; }
+    header.hero p.lead { margin: 0 0 20px; color: #cbd5e1; font-size: 16px; max-width: 820px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge { display: inline-block; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: rgba(255,255,255,0.1); color: #f1f5f9; border: 1px solid rgba(255,255,255,0.2); }
+    .badge.warn { background: #78350f; border-color: #f59e0b; color: #fef3c7; }
+    .badge.ok { background: #064e3b; border-color: #10b981; color: #d1fae5; }
+    section { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 20px; page-break-inside: avoid; }
+    section.honesty { background: var(--warn-bg); border: 2px solid var(--warn-border); }
+    h2 { margin: 0 0 14px; font-size: 19px; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+    section.honesty h2 { color: var(--warn-ink); border-bottom-color: #fcd34d; }
+    h3 { margin: 16px 0 6px; font-size: 15px; color: var(--ink); }
+    p { margin: 0 0 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .card { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: #f8fafc; }
+    .metric-val { font-size: 22px; font-weight: 800; color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .metric-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #f1f5f9; color: var(--ink); font-weight: 700; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+    .flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .node { border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 8px; padding: 12px; background: #f8fafc; font-size: 12.5px; }
+    .node.tcb { border-top-color: #059669; background: var(--ok-bg); }
+    .node strong { display: block; font-size: 13px; margin-bottom: 4px; color: var(--ink); }
+    .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-bottom: 6px; }
+    .pill.iso { background: var(--accent-soft); color: var(--accent); }
+    .pill.ok { background: #d1fae5; color: var(--ok-ink); }
+    .pill.fail { background: var(--danger-bg); color: var(--danger-ink); }
+    ul { margin: 6px 0 0 18px; padding: 0; }
+    li { margin-bottom: 6px; }
+    .demo-box { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; overflow-x: auto; line-height: 1.5; }
+    .demo-ok { color: #6ee7b7; }
+    .demo-fail { color: #fca5a5; }
+    footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+    @media (max-width: 820px) { .grid-2, .grid-4, .flow { grid-template-columns: 1fr; } }
+    @media print {
+      body { background: #ffffff; font-size: 11.5px; }
+      .wrap { max-width: none; padding: 0; }
+      header.hero { border-radius: 0; padding: 22px 24px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      section { border-radius: 4px; padding: 14px 16px; margin-bottom: 12px; }
+      section.honesty, .node.tcb, .demo-box, th, .badge, .pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Briefing Executivo-Jurídico &amp; Evidência Verificável · Padrão FORGE 3.1</div>
+      <h1>RID-E1 — Registro Imutável de Decisão para Regulação de Sinistros</h1>
+      <p class="lead">
+        Gera provas criptográficas verificáveis offline para decisões automatizadas em seguros
+        (<strong>Lei nº 15.040/2024</strong> e <strong>LGPD Art. 20</strong>) — comprovando modelo aprovado,
+        prazo legal de 30 dias e revisão humana efetiva <strong>sem revelar o modelo proprietário nem dados pessoais do segurado</strong>.
+      </p>
+      <div class="badges">
+        <span class="badge ok">Versão Selada: v1.6.0-e11-pass (ed7cbbe)</span>
+        <span class="badge ok">TRL-4 Software-Complete</span>
+        <span class="badge ok">54/54 Gates Adversariais (F1..F54)</span>
+        <span class="badge ok">Miri 14/14 · Kani 14/14</span>
+        <span class="badge warn">HSM Físico: Pendente (TRL-5)</span>
+        <span class="badge warn">Auditoria Externa: Pendente</span>
+      </div>
+    </header>
+
+    <section class="honesty">
+      <h2>1. Limitações Declaradas e Fronteira de Maturidade (Leitura Obrigatória)</h2>
+      <p>Nenhum sistema se autocertifica. Antes das garantias, ficam expressamente registradas as seis fronteiras medidas em <code>docs/evidence/E11_XBOM.json</code>:</p>
+      <ul>
+        <li><strong>Maturidade <code>TRL-4</code>, ainda não <code>TRL-5</code>:</strong> a custódia persistente PKCS#11 (v2.40 e ABI v3.2) e o isolamento em 6 tokens foram testados em sala limpa com <code>SoftHSMv2</code>. Ainda não houve execução em módulo HSM físico de silício (<code>physical_hsm_pkcs11_integrated = false</code>).</li>
+        <li><strong>Sem auditoria independente externa concluída:</strong> todas as provas e os 54 testes são reproduzíveis por terceiros (<code>--locked</code>), mas não houve auditoria externa formal (<code>external_third_party_audit_completed = false</code>).</li>
+        <li><strong>Integridade computacional ≠ verdade material dos dados:</strong> prova que <em>o modelo aprovado A, sobre as entradas comprometidas X, produziu o resultado Y no prazo Z</em>. Não audita veracidade factual dos dados de entrada nem substitui governança atuarial ou auditoria de viés.</li>
+        <li><strong>Prova técnica determinística, não substituta de fé pública:</strong> atua em conjunto com carimbo do tempo/assinatura qualificada ICP-Brasil (MP 2.200-2) quando exigidos por norma ou contrato (âncora opcional <code>--icp-doc-hash</code>).</li>
+        <li><strong>Backend ZK-STARK pré-1.0:</strong> utiliza biblioteca open-source fixada por hash em <code>Plonky3 0.9.0-rc.2</code>, exigindo cláusula contratual para atualização planejada de suíte preservando verificação de pacotes antigos.</li>
+        <li><strong>Escopo de modelos:</strong> validado para modelos tabulares de árvores de decisão (<strong>XGBoost</strong> e <strong>LightGBM</strong>, incluindo variáveis categóricas) — não cobre redes neurais profundas nem LLMs.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. O Conflito Jurídico-Operacional no Nicho de Seguros</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Lei nº 15.040/2024 (Art. 86) + Art. 132, § 1º CC</h3>
+          <p>No contencioso sobre negativa ou atraso na liquidação de sinistros, a seguradora precisa demonstrar data de abertura, suspensões documentais válidas, feriados e prorrogação para dia útil dentro do prazo de 30 dias — sem espaço para alegação de manipulação retroativa de logs internos.</p>
+        </div>
+        <div class="card">
+          <h3>LGPD (Art. 20) vs. Segredo Industrial</h3>
+          <p>O segurado tem direito à revisão humana e explicação da decisão automatizada; a seguradora tem o direito de proteger o segredo comercial do seu modelo de risco. Logs comuns falham nos dois lados: ou não provam integridade, ou exigem abrir o modelo e dados pessoais em perícia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Separação Multi-Processo de Papéis (Sem Autocertificação)</h2>
+      <p>Validada nos gates <strong>F53/F54</strong> com <strong>6 tokens HSM isolados</strong> e <strong>6 processos disjuntos</strong>: comprometer o servidor online de inferência (<code>K_OPS</code>) não permite aprovar modelos, forjar revisão humana nem fabricar testemunhas.</p>
+      <div class="flow">
+        <div class="node"><span class="pill iso">Processo 1 · Offline</span><strong>K_GOV (Governança)</strong>Assina previamente a versão exata do modelo aprovado (<code>manifest.cbor</code>).</div>
+        <div class="node"><span class="pill iso">Processo 2 · Online</span><strong>K_OPS (Operação)</strong>Valida <code>K_GOV</code>, executa GBDT, gera prova ZK-STARK V2 e emite <code>receipt.rid</code>.</div>
+        <div class="node"><span class="pill iso">Processo 3 · Art. 20</span><strong>K_HUMAN (Revisor)</strong>Revalida modelo, recibo e relógio legal antes de assinar <code>human_review.cbor</code>.</div>
+        <div class="node"><span class="pill iso">Processos 4A/4B</span><strong>K_WITNESS (2-de-3)</strong>Nós independentes assinam checkpoints imutáveis RFC 6962 (anti-retrodatação).</div>
+        <div class="node tcb"><span class="pill ok">TCB Pura · Offline</span><strong>rid-audit + rid-dossier</strong>Verifica o <code>ColdPack</code> em <code>wasm32</code> (~374 ms) sem chave privada e gera o laudo pericial.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Garantias Técnicas Traduzidas em Linguagem Processual</h2>
+      <table>
+        <thead><tr><th>Pergunta em Perícia / Juízo</th><th>O Que o RID-E1 Comprova</th><th>Mecanismo e Métrica Validada (v1.6.0-e11-pass)</th></tr></thead>
+        <tbody>
+          <tr><td>O resultado veio mesmo do modelo aprovado?</td><td><strong>Sim</strong>, sem abrir parâmetros do modelo nem dados brutos do segurado.</td><td>ZK-STARK V2 com <em>blinding</em> formal (<strong>123 bits provados ≥ 100 bits</strong>), <code>pub_inputs.bin</code> de exatos <strong>78 bytes</strong> (0 features em texto claro).</td></tr>
+          <tr><td>Alguém alterou 1 bit após a emissão?</td><td><strong>Qualquer alteração invalida o pacote</strong> na primeira camada (<em>fail-closed</em>).</td><td>Assinaturas pós-quânticas <strong>ML-DSA-87</strong> (NIST FIPS 204, 5 contextos) + selo criptográfico <code>ColdPackSealV3</code>.</td></tr>
+          <tr><td>O prazo de 30 dias da Lei 15.040/2024 foi cumprido?</td><td><strong>Cálculo determinístico e reproduzível</strong> de dias corridos, suspensões e feriados.</td><td>Motor <code>#![no_std]</code> (zero float) dentro da TCB pura do <code>rid-audit</code>, verificado formalmente por <strong>Miri 14/14</strong> e <strong>Kani 14/14</strong>.</td></tr>
+          <tr><td>Houve revisão humana sobre exatamente aquela análise?</td><td><strong>Sim.</strong> A revisão amarra hash do revisor, recibo e evidência do relógio legal.</td><td><code>MULTI_PROCESS_SEPARATED</code> (F53) + <strong>10/10 ataques entre processos rejeitados</strong> (F54: cross-role, role-swap, quórum duplicado, modo efêmero bloqueado).</td></tr>
+          <tr><td>O motor bate com o modelo treinado em produção?</td><td><strong>Paridade decisória exata</strong> em modelos reais XGBoost e LightGBM categóricos.</td><td>Benchmark real M4 LightGBM: <strong>2.000/2.000</strong> casos, <strong>0,0000%</strong> de desvio decisório, diferença máxima de logit <code>0,000005</code> (F49).</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>5. Métricas Medidas em Sala Limpa e Cenário Forense Real</h2>
+      <div class="grid-4" style="margin-bottom: 14px;">
+        <div class="card"><div class="metric-val">54 / 54</div><div class="metric-lbl">Gates adversariais permanentes (F1..F54)</div></div>
+        <div class="card"><div class="metric-val">~374 ms</div><div class="metric-lbl">Auditoria offline em sandbox wasm32 (0 host imports)</div></div>
+        <div class="card"><div class="metric-val">78 B</div><div class="metric-lbl">pub_inputs.bin (0 dados pessoais em texto claro)</div></div>
+        <div class="card"><div class="metric-val">123 bits</div><div class="metric-lbl">Segurança STARK V2 provada (mínimo exigido: 100)</div></div>
+      </div>
+      <p><strong>Cenário legal reproduzível (<code>examples/forensic-demo/run_demo.sh</code>):</strong> sinistro aberto em <code>2026-02-25</code>, suspensão documental de 7 dias (<code>05/03</code> a <code>12/03</code>), vencimento caindo no feriado de Sexta-feira Santa (<code>2026-04-03</code>) prorrogado pelo Art. 132, § 1º do CC para segunda-feira (<code>2026-04-06</code>). Custo honesto do gerador em CPU sem GPU: <code>~29 s</code> (<code>proof_bytes=663.353 B</code>); verificação pelo perito: <code>373,80 ms</code>.</p>
+      <div class="demo-box">
+<span class="demo-ok">[PASS] verdict=PASS claim=SIN-2026-DEMO-FORENSE-001 model=M4-DEMO-CAT clock_days=33 decadence=false proven_bits=123 verify_ms=373.80 v2_backend=wasm32</span>
+<span class="demo-ok">[PASS] dossier=OK forensic_dossier.json + forensic_dossier.md (Art. 86 Lei 15.040 + Art. 132 CC + Art. 20 LGPD)</span>
+<span class="demo-fail">[FRAUDE 1 — 1 bit em receipt.rid]        BLOQUEADO: FAIL | WASM_SEAL_ERR</span>
+<span class="demo-fail">[FRAUDE 2 — 1 bit em clock_evidence]     BLOQUEADO: FAIL | WASM_SEAL_ERR</span>
+<span class="demo-fail">[FRAUDE 3 — 1 bit em stark_proof.bin]    BLOQUEADO: FAIL | WASM_SEAL_ERR</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. Trilha de Evidências Congeladas e Próximo Marco (TRL-4 → TRL-5)</h2>
+      <table>
+        <thead><tr><th>Marco</th><th>Escopo Comprovado</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><strong>E1..E10</strong> (<code>v1.5.0-e10-pass</code>)</td><td>Núcleo <code>#![no_std]</code>, Miri/Kani 14/14, ZK-STARK V2 <code>HidingFriPcs</code>, <code>rid-audit --wasm-v2</code>, LightGBM categórico real M4, <code>F1..F50</code>.</td><td><span class="pill ok">TESTADO · Congelado</span></td></tr>
+          <tr><td><strong>E11</strong> (<code>v1.6.0-e11-pass</code>)</td><td>HSM persistente PKCS#11 v2.40/v3.2, <code>hsm-selftest</code>, laudo <code>rid-dossier</code> fora da TCB, topologia <code>MULTI_PROCESS_SEPARATED</code> (6 tokens/processos), trava efêmera, <code>F51..F54</code>.</td><td><span class="pill ok">TESTADO · Atual</span></td></tr>
+          <tr><td><strong>E12 (TRL-5)</strong></td><td>Bancada em <strong>HSM físico real</strong> (<code>hsm-selftest CLEAN</code> + <em>power-cycle</em> + emissão multi-processo) e preparação para auditoria externa independente.</td><td><span class="pill fail">Pendente (Hardware)</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <strong>RID-E1 · Referência <code>v1.6.0-e11-pass</code> (<code>ed7cbbe</code>) · X-BOM E11 SHA-256: <code>3ac392aa...7178556</code></strong><br />
+      Código-fonte mantido sob regime de segredo industrial. Verificação completa e reprodução em sala limpa disponíveis sob NDA bilateral.
+    </footer>
+  </div>
+</body>
+</html>
