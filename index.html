@@ -3,459 +3,589 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RID-E1 — Registro Imutável de Decisão para Regulação de Sinistros</title>
-  <meta name="description" content="Provas criptográficas offline para decisões automatizadas em seguros (Lei 15.040/2024 e LGPD Art. 20): TRL-4, 54/54 gates adversariais, Miri/Kani 14/14 e zero PII em texto claro." />
+  <title>RID-E1 — Prova Independente para Decisões Automatizadas em Seguros</title>
+  <meta name="description" content="Entregue laudos prontos e à prova de adulteração sob a Lei nº 15.040/2024 e a LGPD, sem expor seu algoritmo nem os dados do cliente." />
   <link rel="canonical" href="https://aureonai.github.io/rid-e1-site/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="RID-E1" />
-  <meta property="og:title" content="RID-E1 — Registro Imutável de Decisão" />
-  <meta property="og:description" content="Provas criptográficas offline para seguros (Lei 15.040/2024 · LGPD Art. 20) — TRL-4, 54/54 Gates, Miri/Kani 14/14 e Zero PII em texto claro." />
+  <meta property="og:title" content="RID-E1 — Prova Independente para Decisões Automatizadas em Seguros" />
+  <meta property="og:description" content="Entregue laudos prontos e à prova de adulteração sob a Lei nº 15.040/2024 e a LGPD, sem expor seu algoritmo nem os dados do cliente." />
   <meta property="og:url" content="https://aureonai.github.io/rid-e1-site/" />
-  <meta property="og:image" content="https://aureonai.github.io/rid-e1-site/og-card.png?v=2" />
+  <meta property="og:image" content="https://aureonai.github.io/rid-e1-site/og-card.png?v=3" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="RID-E1 — Registro Imutável de Decisão" />
-  <meta name="twitter:description" content="Provas criptográficas offline para seguros (Lei 15.040/2024 · LGPD Art. 20) — TRL-4, 54/54 Gates, Miri/Kani 14/14." />
-  <meta name="twitter:image" content="https://aureonai.github.io/rid-e1-site/og-card.png?v=2" />
+  <meta name="twitter:title" content="RID-E1 — Prova Independente para Decisões Automatizadas em Seguros" />
+  <meta name="twitter:description" content="Entregue laudos prontos e à prova de adulteração sob a Lei nº 15.040/2024 e a LGPD, sem expor seu algoritmo nem os dados do cliente." />
+  <meta name="twitter:image" content="https://aureonai.github.io/rid-e1-site/og-card.png?v=3" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
       --ink: #0f172a;
-      --muted: #475569;
-      --line: #cbd5e1;
-      --accent: #0f3d5e;
-      --accent-soft: #e0f2fe;
-      --ok-bg: #ecfdf5;
-      --ok-ink: #065f46;
-      --ok-border: #10b981;
-      --warn-bg: #fffbeb;
-      --warn-border: #d97706;
-      --warn-ink: #78350f;
-      --danger-bg: #fef2f2;
-      --danger-ink: #991b1b;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --brand: #0f3d5e;
+      --brand-hover: #0b2d47;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --emerald-ink: #065f46;
+      --dark: #0f172a;
+      --dark-card: #162235;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.58;
-      font-size: 15px;
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
+    a { color: inherit; }
+
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(15, 23, 42, 0.96);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
-      backdrop-filter: blur(8px);
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
-      max-width: 1020px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 10px 24px;
+      padding: 14px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 20px;
       flex-wrap: wrap;
     }
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      color: #f8fafc;
+      gap: 10px;
       text-decoration: none;
       font-weight: 800;
-      font-size: 15px;
-      letter-spacing: 0.02em;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      color: var(--ink);
     }
     .brand img {
       display: block;
-      width: 24px;
-      height: 24px;
-      border-radius: 5px;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 26px;
       flex-wrap: wrap;
     }
     .nav-links a {
-      color: #cbd5e1;
       text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 4px 2px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
       transition: color 0.15s ease;
     }
-    .nav-links a:hover, .nav-links a:focus {
-      color: #6ee7b7;
-    }
-    .btn-print {
+    .nav-links a:hover { color: var(--brand); }
+    .btn-pdf {
       appearance: none;
-      border: 1px solid #10b981;
-      background: #064e3b;
-      color: #ecfdf5;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 8px 14px;
       font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
       white-space: nowrap;
     }
-    .btn-print:hover {
-      background: #065f46;
+    .btn-pdf:hover {
+      background: var(--bg-soft);
+      border-color: var(--brand);
     }
-    .wrap {
-      max-width: 1020px;
+
+    /* Layout containers */
+    .container {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 26px 24px 56px;
+      padding: 0 28px;
     }
-    header.hero {
-      background: linear-gradient(135deg, #0f172a 0%, #0d253d 100%);
-      color: #f8fafc;
-      padding: 34px 32px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      border: 1px solid #1e293b;
+    .band {
+      padding: 76px 0;
+      scroll-margin-top: 68px;
+    }
+    .band.soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 72px;
+      background: #ffffff;
+    }
+    .hero-inner {
+      max-width: 820px;
     }
     .eyebrow {
+      display: inline-block;
       font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #93c5fd;
       font-weight: 700;
-      margin-bottom: 8px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 18px;
     }
-    header.hero h1 {
-      margin: 0 0 12px;
-      font-size: 28px;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
+    .hero h1 {
+      margin: 0 0 22px;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--ink);
     }
-    header.hero p.lead {
-      margin: 0 0 20px;
-      color: #cbd5e1;
-      font-size: 16px;
-      max-width: 840px;
+    .hero .lead {
+      margin: 0 0 34px;
+      font-size: 19px;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+      max-width: 760px;
     }
-    header.hero p.lead strong {
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+    .btn-primary {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--ink);
       color: #ffffff;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 13px 24px;
+      border-radius: 9px;
+      border: 1px solid var(--ink);
+      transition: background 0.15s ease;
     }
-    .badges {
+    .btn-primary:hover { background: var(--brand); border-color: var(--brand); }
+    .btn-secondary {
+      display: inline-block;
+      text-decoration: none;
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 15px;
+      padding: 13px 24px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn-secondary:hover { border-color: var(--ink); background: var(--bg-soft); }
+    .pillars {
       display: flex;
       flex-wrap: wrap;
+      gap: 12px 28px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .pillar {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
     }
-    .badge {
-      display: inline-block;
-      padding: 5px 10px;
-      border-radius: 6px;
+    .pillar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    /* Section Headings */
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 40px;
+    }
+    .section-kicker {
       font-size: 12px;
-      font-weight: 600;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      background: rgba(255, 255, 255, 0.1);
-      color: #f1f5f9;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 10px;
     }
-    .badge.ok {
-      background: #064e3b;
-      border-color: #10b981;
-      color: #d1fae5;
+    h2 {
+      margin: 0 0 12px;
+      font-size: 31px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--ink);
     }
-    .badge.warn {
-      background: #78350f;
-      border-color: #f59e0b;
-      color: #fef3c7;
+    .section-sub {
+      margin: 0;
+      font-size: 16.5px;
+      color: var(--muted);
     }
-    .honesty-strip {
+
+    /* Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px 26px;
+      transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: var(--line-strong); }
+    .card-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 16px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* Executive Compliance Report Mockup */
+    .report-shell {
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+    .report-header {
+      background: var(--dark);
+      color: #ffffff;
+      padding: 26px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: var(--warn-bg);
-      border: 1.5px solid var(--warn-border);
-      color: var(--warn-ink);
-      border-radius: 10px;
-      padding: 12px 18px;
-      margin-bottom: 20px;
-      font-size: 13.5px;
-    }
-    .honesty-strip a {
-      color: var(--warn-ink);
-      font-weight: 700;
-      text-decoration: underline;
-      white-space: nowrap;
-    }
-    section {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 24px 26px;
-      margin-bottom: 20px;
-      scroll-margin-top: 66px;
-      page-break-inside: avoid;
-    }
-    section.honesty {
-      background: var(--warn-bg);
-      border: 2px solid var(--warn-border);
-    }
-    h2 {
-      margin: 0 0 14px;
-      font-size: 19px;
-      color: var(--accent);
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 8px;
-    }
-    section.honesty h2 {
-      color: var(--warn-ink);
-      border-bottom-color: #fcd34d;
-    }
-    h3 {
-      margin: 14px 0 6px;
-      font-size: 15px;
-      color: var(--ink);
-    }
-    p { margin: 0 0 10px; }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
+      flex-wrap: wrap;
     }
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+    .report-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-    .card {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 14px 16px;
-      background: #f8fafc;
-    }
-    .card h3 { margin-top: 0; }
-    .metric-val {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--accent);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-    .metric-lbl {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      margin-top: 8px;
-    }
-    .scroll-hint {
-      display: none;
-      font-size: 12px;
-      color: var(--muted);
-      margin: 6px 0 2px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-      min-width: 620px;
-    }
-    th, td {
-      text-align: left;
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-    }
-    th {
-      background: #f1f5f9;
-      color: var(--ink);
+    .report-overline {
+      font-size: 11.5px;
       font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #94a3b8;
     }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12.5px;
-      background: #f1f5f9;
-      padding: 1px 5px;
-      border-radius: 4px;
-      overflow-wrap: anywhere;
-      word-break: break-word;
+    .report-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
     }
-    section.honesty code, .honesty-strip code {
-      background: rgba(217, 119, 6, 0.14);
-    }
-    .flow {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .node {
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 12px;
-      background: #f8fafc;
-      font-size: 12.5px;
-    }
-    .node.tcb {
-      border-top-color: #059669;
-      background: var(--ok-bg);
-    }
-    .node strong {
-      display: block;
+    .report-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid #10b981;
+      color: #d1fae5;
       font-size: 13px;
-      margin-bottom: 4px;
-      color: var(--ink);
-    }
-    .pill {
-      display: inline-block;
-      font-size: 11px;
       font-weight: 700;
-      padding: 2px 7px;
+      letter-spacing: 0.04em;
+      padding: 7px 14px;
       border-radius: 999px;
-      margin-bottom: 6px;
     }
-    .pill.iso { background: var(--accent-soft); color: var(--accent); }
-    .pill.ok { background: #d1fae5; color: var(--ok-ink); }
-    .pill.fail { background: var(--danger-bg); color: var(--danger-ink); }
-    ul, ol { margin: 6px 0 0 20px; padding: 0; }
-    li { margin-bottom: 7px; }
-    .demo-box {
-      background: #0f172a;
-      color: #e2e8f0;
-      border-radius: 8px;
-      padding: 14px 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12.5px;
-      overflow-x: auto;
-      line-height: 1.55;
-      white-space: pre;
-      margin-bottom: 14px;
+    .report-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding: 20px 32px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--line);
     }
-    .demo-ok { color: #6ee7b7; }
-    .demo-fail { color: #fca5a5; }
-    details.dossier-details {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #f8fafc;
-      padding: 12px 16px;
+    .meta-item span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
     }
-    details.dossier-details summary {
-      cursor: pointer;
+    .meta-item strong {
+      font-size: 14.5px;
+      color: var(--ink);
       font-weight: 700;
-      color: var(--accent);
-      font-size: 14px;
+    }
+    .report-list {
       list-style: none;
+      margin: 0;
+      padding: 8px 32px 12px;
     }
-    details.dossier-details summary::-webkit-details-marker { display: none; }
-    details.dossier-details summary::before {
-      content: "▸ ";
-      color: #059669;
+    .report-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
     }
-    details.dossier-details[open] summary::before {
-      content: "▾ ";
+    .report-row:last-child { border-bottom: none; }
+    .report-row-body {
+      max-width: 740px;
     }
-    .dossier-pre {
-      margin: 12px 0 0;
-      padding: 14px 16px;
+    .report-row-body strong {
+      display: block;
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .report-row-body p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+    .badge-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      background: var(--emerald-soft);
+      color: var(--emerald-ink);
+      border: 1px solid var(--emerald-border);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+    .report-caption {
+      margin: 16px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Steps */
+    .step-card {
       background: #ffffff;
       border: 1px solid var(--line);
-      border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
-      line-height: 1.55;
+      border-radius: 14px;
+      padding: 30px 26px;
+    }
+    .step-index {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--emerald);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .step-card h3 {
+      margin: 0 0 10px;
+      font-size: 18.5px;
+      font-weight: 700;
       color: var(--ink);
-      overflow-x: auto;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
     }
-    .nda-box {
-      margin-top: 18px;
-      border: 1.5px solid var(--accent);
-      background: #f0f9ff;
-      border-radius: 8px;
-      padding: 16px 18px;
+    .step-card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-secondary);
     }
-    .nda-box h3 {
-      margin: 0 0 8px;
-      color: var(--accent);
+    .callout-strip {
+      margin-top: 28px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--brand);
+      border-radius: 12px;
+      padding: 20px 24px;
       font-size: 15.5px;
+      color: var(--ink-secondary);
     }
-    .nda-note {
-      margin-top: 10px;
-      margin-bottom: 0;
+    .callout-strip strong { color: var(--ink); }
+
+    /* Transparency */
+    .transparency-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      padding: 36px 38px;
+    }
+    .transparency-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 24px;
+    }
+    .trans-item h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .trans-item p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    /* Contact / NDA Dark Card */
+    .nda-panel {
+      background: var(--dark);
+      color: #f8fafc;
+      border-radius: 18px;
+      padding: 44px 42px;
+    }
+    .nda-panel .section-kicker { color: #10b981; }
+    .nda-panel h2 { color: #ffffff; margin-bottom: 10px; }
+    .nda-panel .section-sub { color: #cbd5e1; margin-bottom: 32px; }
+    .nda-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .nda-col {
+      background: var(--dark-card);
+      border: 1px solid #263449;
+      border-radius: 14px;
+      padding: 26px 26px;
+    }
+    .nda-col-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      margin-bottom: 10px;
+    }
+    .nda-col h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .nda-col p {
+      margin: 0;
+      font-size: 15px;
+      color: #cbd5e1;
+      line-height: 1.62;
+    }
+    .nda-footer-note {
+      margin: 28px 0 0;
+      padding-top: 22px;
+      border-top: 1px solid #263449;
+      font-size: 15px;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    /* Minimal Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0 42px;
+      background: #ffffff;
+      text-align: center;
       font-size: 13.5px;
       color: var(--muted);
     }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12.5px;
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-    }
-    .sha-abbr {
-      border-bottom: 1px dotted var(--muted);
-      cursor: help;
-    }
-    @media (max-width: 768px) {
-      .topbar-inner { padding: 10px 14px; gap: 10px; }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .grid-3, .transparency-grid, .nda-cols, .report-meta {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 54px 0 48px; }
+      .hero h1 { font-size: 32px; }
+      .hero .lead { font-size: 16.5px; }
+      h2 { font-size: 25px; }
+      .band { padding: 52px 0; }
+      .container, .topbar-inner { padding-left: 18px; padding-right: 18px; }
       .nav-links {
         width: 100%;
         order: 3;
-        gap: 10px;
-        padding-top: 6px;
-        border-top: 1px solid rgba(148, 163, 184, 0.16);
+        gap: 14px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
       }
-      .nav-links a { font-size: 12.5px; }
-      .wrap { padding: 16px 14px 40px; }
-      header.hero { padding: 22px 18px; }
-      header.hero h1 { font-size: 22px; }
-      header.hero p.lead { font-size: 14.5px; }
-      section { padding: 18px 16px; }
-      h2 { font-size: 17px; }
-      .grid-2, .grid-4, .flow { grid-template-columns: 1fr; }
-      .scroll-hint { display: block; }
-      .honesty-strip { padding: 11px 14px; font-size: 13px; }
-      .demo-box { font-size: 11.5px; padding: 12px; }
+      .report-header, .report-meta, .report-list { padding-left: 20px; padding-right: 20px; }
+      .report-row { flex-direction: column; gap: 10px; }
+      .transparency-box, .nda-panel { padding: 26px 22px; }
     }
+
+    /* Print / PDF */
     @media print {
-      .topbar, .scroll-hint { display: none !important; }
-      body { background: #ffffff; font-size: 11.5px; }
-      .wrap { max-width: none; padding: 0; }
-      header.hero {
-        border-radius: 0;
-        padding: 20px 22px;
+      .topbar, .hero-actions { display: none !important; }
+      body { font-size: 11.5px; line-height: 1.48; background: #ffffff; }
+      .container { max-width: none; padding: 0; }
+      .hero { padding: 14px 0 18px; }
+      .hero h1 { font-size: 25px; margin-bottom: 10px; }
+      .hero .lead { font-size: 13px; margin-bottom: 14px; }
+      .pillars { padding-top: 12px; font-size: 11.5px; gap: 10px 20px; }
+      .band { padding: 18px 0; page-break-inside: avoid; }
+      .band.soft { background: #f8fafc; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .section-head { margin-bottom: 14px; }
+      h2 { font-size: 18px; margin-bottom: 6px; }
+      .section-sub { font-size: 12.5px; }
+      .card, .step-card { padding: 14px 16px; border-radius: 8px; }
+      .card h3, .step-card h3 { font-size: 13.5px; }
+      .card p, .step-card p { font-size: 11.5px; }
+      .report-shell { box-shadow: none; border-radius: 10px; page-break-inside: avoid; }
+      .report-header, .report-status, .badge-ok, .nda-panel, .nda-col, .transparency-box {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      section, .honesty-strip, .nda-box {
-        border-radius: 4px;
-        padding: 13px 15px;
-        margin-bottom: 11px;
-      }
-      section.honesty, .honesty-strip, .node.tcb, .demo-box, th, .badge, .pill, .nda-box {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .table-wrap { overflow: visible; }
-      table { min-width: 0; font-size: 11px; }
+      .report-header { padding: 14px 18px; }
+      .report-meta { padding: 12px 18px; }
+      .report-list { padding: 4px 18px; }
+      .report-row { padding: 10px 0; }
+      .transparency-box, .nda-panel { padding: 18px 20px; border-radius: 10px; page-break-inside: avoid; }
+      .nda-col { padding: 14px 16px; }
+      footer { padding: 14px 0 0; font-size: 11px; }
     }
   </style>
 </head>
@@ -463,224 +593,228 @@
   <nav class="topbar" aria-label="Navegação principal">
     <div class="topbar-inner">
       <a class="brand" href="#topo">
-        <img src="favicon.svg" alt="" width="24" height="24" />
+        <img src="favicon.svg" alt="" width="26" height="26" />
         <span>RID-E1</span>
       </a>
       <div class="nav-links">
-        <a href="#problema">Problema</a>
-        <a href="#arquitetura">Arquitetura</a>
-        <a href="#garantias">Garantias</a>
-        <a href="#evidencias">Evidências</a>
-        <a href="#limitacoes">Limitações</a>
-        <a href="#contato">Contato</a>
+        <a href="#problema">O Problema</a>
+        <a href="#resultado">O Resultado</a>
+        <a href="#como-funciona">Como Funciona</a>
+        <a href="#transparencia">Transparência</a>
       </div>
-      <button type="button" class="btn-print" onclick="window.print()">Salvar PDF</button>
+      <button type="button" class="btn-pdf" onclick="window.print()">Salvar em PDF</button>
     </div>
   </nav>
 
-  <div class="wrap" id="topo">
-    <header class="hero">
-      <div class="eyebrow">Briefing Executivo-Jurídico &amp; Evidência Verificável · Padrão FORGE 3.1</div>
-      <h1>RID-E1 — Registro Imutável de Decisão para Regulação de Sinistros</h1>
-      <p class="lead">
-        Gera provas criptográficas verificáveis offline para decisões automatizadas em seguros
-        (<strong>Lei nº 15.040/2024</strong> e <strong>LGPD Art. 20</strong>) — comprovando modelo aprovado,
-        prazo legal de 30 dias e revisão humana efetiva <strong>sem revelar o modelo proprietário nem dados pessoais do segurado</strong>.
-      </p>
-      <div class="badges">
-        <span class="badge ok">Versão Selada: v1.6.0-e11-pass (ed7cbbe)</span>
-        <span class="badge ok">TRL-4 Software-Complete</span>
-        <span class="badge ok">54/54 Gates Adversariais (F1..F54)</span>
-        <span class="badge ok">Miri 14/14 · Kani 14/14</span>
-        <span class="badge warn">HSM Físico: Pendente (TRL-5)</span>
-        <span class="badge warn">Auditoria Externa: Pendente</span>
+  <header class="hero" id="topo">
+    <div class="container">
+      <div class="hero-inner">
+        <span class="eyebrow">PROVA JURÍDICA PARA DECISÕES AUTOMATIZADAS · SEGUROS</span>
+        <h1>Prove a conformidade das suas decisões automatizadas — sem abrir o segredo da sua IA.</h1>
+        <p class="lead">
+          O RID-E1 transforma cada decisão de sinistro em um laudo independente e à prova de adulteração para defesa sob a Nova Lei de Seguros (Lei nº 15.040/2024) e a LGPD, mantendo o algoritmo e os dados do segurado protegidos dentro de casa.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#resultado">Ver o Resultado Pronto</a>
+          <a class="btn-secondary" href="#contato">Solicitar Demonstração</a>
+        </div>
+        <div class="pillars">
+          <span class="pillar"><span class="pillar-dot"></span>Defesa pronta para perícia</span>
+          <span class="pillar"><span class="pillar-dot"></span>Zero dados pessoais expostos</span>
+          <span class="pillar"><span class="pillar-dot"></span>Conferência independente sem internet</span>
+        </div>
       </div>
-    </header>
-
-    <div class="honesty-strip" role="note">
-      <span><strong>Fronteira de Maturidade:</strong> medido em <code>TRL-4 (Software-Complete)</code> — integração em HSM físico (<code>TRL-5</code>) e auditoria externa independente seguem pendentes.</span>
-      <a href="#limitacoes">Ler as 6 limitações declaradas ↓</a>
     </div>
+  </header>
 
-    <section id="problema">
-      <h2>1. O Conflito Jurídico-Operacional no Nicho de Seguros</h2>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Lei nº 15.040/2024 (Art. 86) c/c Art. 132, § 1º CC</h3>
-          <p>No contencioso sobre negativa ou atraso na liquidação de sinistros, a seguradora precisa demonstrar data de abertura, suspensões documentais válidas, feriados e prorrogação para dia útil dentro do prazo de 30 dias — sem espaço para alegação de manipulação retroativa de logs internos.</p>
+  <section class="band soft" id="problema">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">O Problema</div>
+        <h2>O Dilema que Custa Caro às Seguradoras</h2>
+        <p class="section-sub">Decisões automatizadas trazem escala, mas deixam a operação exposta quando contestadas em auditoria ou em juízo.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-num">01 · Prazo Legal</span>
+          <h3>Risco sob a Lei nº 15.040/2024</h3>
+          <p>Em disputas por negativa ou atraso na liquidação de sinistros, a seguradora precisa provar o cumprimento rigoroso do prazo legal de 30 dias — incluindo suspensões válidas e feriados — e que a regra oficial aprovada foi aplicada sem desvios.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">02 · Privacidade e Propriedade</span>
+          <h3>Segredo Comercial vs. LGPD Art. 20</h3>
+          <p>O segurado tem direito à revisão humana e à transparência da decisão automatizada; a seguradora tem o direito de proteger sua inteligência proprietária. Como se defender em perícia sem entregar a fórmula da empresa nem circular dados pessoais?</p>
+        </article>
+        <article class="card">
+          <span class="card-num">03 · Força Probatória</span>
+          <h3>Fragilidade de Relatórios Internos</h3>
+          <p>Planilhas, capturas de tela e registros comuns de banco de dados podem ser facilmente contestados em juízo por risco de edição posterior ou retrodatação, enfraquecendo a defesa jurídica da companhia.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="resultado">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">O Resultado</div>
+        <h2>O Que Sua Empresa Recebe Pronto</h2>
+        <p class="section-sub">Em vez de relatórios internos questionáveis, sua equipe jurídica e o perito recebem um laudo objetivo, legível em segundos e verificável de forma independente.</p>
+      </div>
+
+      <div class="report-shell" aria-label="Exemplo ilustrativo de Laudo Executivo de Conformidade">
+        <div class="report-header">
+          <div class="report-title-group">
+            <span class="report-overline">Laudo Executivo de Conformidade · RID-E1</span>
+            <p class="report-title">Certificado de Integridade da Decisão de Sinistro</p>
+          </div>
+          <span class="report-status">● LAUDO ÍNTEGRO · VERIFICADO</span>
         </div>
-        <div class="card">
-          <h3>LGPD (Art. 20) vs. Segredo Industrial</h3>
-          <p>O segurado tem direito à revisão humana e explicação da decisão automatizada; a seguradora tem o direito de proteger o segredo comercial do seu modelo de risco. Logs comuns falham nos dois lados: ou não provam integridade, ou exigem abrir o modelo e dados pessoais em perícia.</p>
+
+        <div class="report-meta">
+          <div class="meta-item">
+            <span>Enquadramento Regulatório</span>
+            <strong>Lei nº 15.040/2024 · LGPD Art. 20</strong>
+          </div>
+          <div class="meta-item">
+            <span>Prazo Legal de 30 Dias</span>
+            <strong>Cumprido (sem decadência)</strong>
+          </div>
+          <div class="meta-item">
+            <span>Modo de Conferência</span>
+            <strong>Independente e sem internet</strong>
+          </div>
+        </div>
+
+        <ul class="report-list">
+          <li class="report-row">
+            <div class="report-row-body">
+              <strong>Regra oficial aplicada sem desvios</strong>
+              <p>A regra aplicada corresponde exatamente ao modelo aprovado pela diretoria antes da abertura do sinistro.</p>
+            </div>
+            <span class="badge-ok">VERIFICADO</span>
+          </li>
+          <li class="report-row">
+            <div class="report-row-body">
+              <strong>Prazo legal de 30 dias cumprido</strong>
+              <p>Contagem de prazo, suspensões documentais e feriados comprovados com registro temporal à prova de retrodatação.</p>
+            </div>
+            <span class="badge-ok">VERIFICADO</span>
+          </li>
+          <li class="report-row">
+            <div class="report-row-body">
+              <strong>Revisão humana efetiva registrada</strong>
+              <p>Revisão humana conduzida e assinada por responsável autorizado antes da emissão da decisão final.</p>
+            </div>
+            <span class="badge-ok">VERIFICADO</span>
+          </li>
+          <li class="report-row">
+            <div class="report-row-body">
+              <strong>Integridade total do registro</strong>
+              <p>Qualquer tentativa de alteração posterior — por menor que seja — invalida o laudo imediatamente na conferência.</p>
+            </div>
+            <span class="badge-ok">VERIFICADO</span>
+          </li>
+          <li class="report-row">
+            <div class="report-row-body">
+              <strong>Privacidade e segredo industrial preservados</strong>
+              <p>Nenhum dado pessoal do cliente nem parâmetro proprietário da IA circula ou fica exposto no documento de prova.</p>
+            </div>
+            <span class="badge-ok">VERIFICADO</span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="report-caption">Representação ilustrativa do resultado entregue às equipes jurídica e de auditoria, baseada no laudo real de demonstração.</p>
+    </div>
+  </section>
+
+  <section class="band soft" id="como-funciona">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Como Funciona</div>
+        <h2>Governança Blindada em 3 Passos</h2>
+        <p class="section-sub">O processo se integra à esteira de decisão da seguradora sem expor sua propriedade intelectual para fora da organização.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="step-card">
+          <div class="step-index">01</div>
+          <h3>Aprovação prévia</h3>
+          <p>A diretoria registra a regra oficial antes de ela entrar em operação, estabelecendo uma referência imutável do que foi autorizado.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-index">02</div>
+          <h3>Selagem automática</h3>
+          <p>Cada decisão gera automaticamente um registro blindado que comprova a conformidade sem expor o modelo nem os dados do cliente.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-index">03</div>
+          <h3>Conferência imediata</h3>
+          <p>Meses ou anos depois, qualquer perito, auditor ou equipe jurídica confere a autenticidade do laudo em minutos, inclusive sem internet.</p>
         </div>
       </div>
-    </section>
 
-    <section id="arquitetura">
-      <h2>2. Separação Multi-Processo de Papéis (Sem Autocertificação)</h2>
-      <p>Validada nos gates <strong>F53/F54</strong> com <strong>6 tokens HSM isolados</strong> e <strong>6 processos disjuntos</strong> (<code>MULTI_PROCESS_SEPARATED</code>): comprometer o servidor online de inferência (<code>K_OPS</code>) não permite aprovar modelos, forjar revisão humana nem fabricar testemunhas.</p>
-      <div class="flow">
-        <div class="node"><span class="pill iso">Processo 1 · Offline</span><strong>K_GOV (Governança)</strong>Assina previamente a versão exata do modelo aprovado (<code>manifest.cbor</code>).</div>
-        <div class="node"><span class="pill iso">Processo 2 · Online</span><strong>K_OPS (Operação)</strong>Valida <code>K_GOV</code>, executa GBDT, gera prova ZK-STARK V2 e emite <code>receipt.rid</code>.</div>
-        <div class="node"><span class="pill iso">Processo 3 · Art. 20</span><strong>K_HUMAN (Revisor)</strong>Revalida modelo, recibo e relógio legal antes de assinar <code>human_review.cbor</code>.</div>
-        <div class="node"><span class="pill iso">Processos 4A/4B</span><strong>K_WITNESS (2-de-3)</strong>Nós independentes assinam checkpoints imutáveis RFC 6962 (anti-retrodatação).</div>
-        <div class="node tcb"><span class="pill ok">TCB Pura · Offline</span><strong>rid-audit + rid-dossier</strong>Verifica o <code>ColdPack</code> em <code>wasm32</code> (~374 ms, binário <code>rid-audit</code> de 5,05 MB) sem chave privada e gera o laudo pericial.</div>
+      <div class="callout-strip">
+        <strong>Segregação de poderes por desenho:</strong> quem aprova a regra, quem opera o sistema e quem realiza a revisão humana atuam de forma independente — ninguém sozinho consegue forjar ou apagar um registro.
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="garantias">
-      <h2>3. Garantias Técnicas Traduzidas em Linguagem Processual</h2>
-      <p class="scroll-hint">Deslize horizontalmente para ver toda a tabela →</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Pergunta em Perícia / Juízo</th>
-              <th>O Que o RID-E1 Comprova</th>
-              <th>Mecanismo e Métrica Validada (v1.6.0-e11-pass)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>O resultado veio mesmo do modelo aprovado?</td>
-              <td><strong>Sim</strong>, sem abrir parâmetros do modelo nem dados brutos do segurado.</td>
-              <td>ZK-STARK V2 com <em>blinding</em> formal (<strong>123 bits provados ≥ 100 bits</strong>), <code>pub_inputs.bin</code> de exatos <strong>78 bytes</strong> (0 features em texto claro).</td>
-            </tr>
-            <tr>
-              <td>Alguém alterou 1 bit após a emissão?</td>
-              <td><strong>Qualquer alteração invalida o pacote</strong> na primeira camada (<em>fail-closed</em>).</td>
-              <td>Assinaturas pós-quânticas <strong>ML-DSA-87</strong> (NIST FIPS 204, 5 contextos) + selo criptográfico <code>ColdPackSealV3</code>.</td>
-            </tr>
-            <tr>
-              <td>O prazo de 30 dias da Lei 15.040/2024 foi cumprido?</td>
-              <td><strong>Cálculo determinístico e reproduzível</strong> de dias corridos, suspensões e feriados.</td>
-              <td>Motor <code>#![no_std]</code> (zero float) dentro da TCB pura do <code>rid-audit</code>, verificado formalmente por <strong>Miri 14/14</strong> e <strong>Kani 14/14</strong>.</td>
-            </tr>
-            <tr>
-              <td>Houve revisão humana sobre exatamente aquela análise?</td>
-              <td><strong>Sim.</strong> A revisão amarra hash do revisor, recibo e evidência do relógio legal.</td>
-              <td><code>MULTI_PROCESS_SEPARATED</code> (F53: 6 tokens / 6 processos) + <strong>10/10 ataques entre processos rejeitados</strong> (F54: cross-role, role-swap, quórum duplicado, modo efêmero bloqueado).</td>
-            </tr>
-            <tr>
-              <td>O motor bate com o modelo treinado em produção?</td>
-              <td><strong>Paridade decisória exata</strong> em modelos reais XGBoost e LightGBM categóricos.</td>
-              <td>Benchmark real M4 LightGBM: <strong>2.000/2.000</strong> casos, <strong>0,0000%</strong> de desvio decisório, diferença máxima de logit <code>0,000005</code> (F49).</td>
-            </tr>
-          </tbody>
-        </table>
+  <section class="band" id="transparencia">
+    <div class="container">
+      <div class="transparency-box">
+        <div class="section-kicker">Transparência</div>
+        <h2>Transparência de Estágio e Limites</h2>
+        <p class="section-sub">Clareza total sobre o estágio atual de validação e sobre o papel do RID-E1 na governança jurídica da seguradora.</p>
+
+        <div class="transparency-grid">
+          <div class="trans-item">
+            <h3>Estágio atual</h3>
+            <p>Tecnologia validada em ambiente de laboratório controlado, com testes automatizados contra simulações de fraude e adulteração, operando hoje com cofre de segurança simulado.</p>
+          </div>
+          <div class="trans-item">
+            <h3>Próximas etapas antes de produção</h3>
+            <p>Validação em cofre físico de segurança de nível bancário (HSM) e contratação de auditoria independente por terceiros seguem pendentes antes da entrada em ambiente produtivo.</p>
+          </div>
+          <div class="trans-item">
+            <h3>Escopo e limites</h3>
+            <p>Voltado atualmente a modelos de decisão baseados em dados estruturados (tabelas de análise de sinistros e risco). O RID-E1 comprova a integridade e a autenticidade do processo decisório, atuando de forma complementar — e não substitutiva — à assinatura digital ICP-Brasil e à análise jurídica do mérito de cada caso.</p>
+          </div>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="evidencias">
-      <h2>4. Métricas Medidas em Sala Limpa e Cenário Forense Real</h2>
-      <div class="grid-4" style="margin-bottom: 14px;">
-        <div class="card"><div class="metric-val">54 / 54</div><div class="metric-lbl">Gates adversariais permanentes (F1..F54)</div></div>
-        <div class="card"><div class="metric-val">~374 ms</div><div class="metric-lbl">Auditoria offline em sandbox wasm32 (0 host imports)</div></div>
-        <div class="card"><div class="metric-val">78 B</div><div class="metric-lbl">pub_inputs.bin (0 dados pessoais em texto claro)</div></div>
-        <div class="card"><div class="metric-val">123 bits</div><div class="metric-lbl">Segurança STARK V2 provada (mínimo exigido: 100)</div></div>
+  <section class="band soft" id="contato">
+    <div class="container">
+      <div class="nda-panel">
+        <div class="section-kicker">Próximos Passos</div>
+        <h2>Avaliação Executiva e Sala Técnica sob NDA</h2>
+        <p class="section-sub">Dois caminhos objetivos conforme o perfil da sua equipe — mantendo o detalhamento proprietário protegido por confidencialidade.</p>
+
+        <div class="nda-cols">
+          <div class="nda-col">
+            <span class="nda-col-tag">Diretoria · Jurídico · Compliance</span>
+            <h3>Para Executivos e Jurídico</h3>
+            <p>Receba um exemplo completo do laudo em PDF e agende uma demonstração prática de 5 minutos, incluindo simulação ao vivo de uma tentativa de fraude bloqueada na hora.</p>
+          </div>
+          <div class="nda-col">
+            <span class="nda-col-tag">Acesso Reservado · Confidencial</span>
+            <h3>Para Equipes de TI, Segurança e Perícia (Sob NDA)</h3>
+            <p>Arquitetura detalhada, provas matemáticas, bateria completa de testes adversariais e pacote de verificação independente disponibilizados exclusivamente sob acordo de confidencialidade.</p>
+          </div>
+        </div>
+
+        <p class="nda-footer-note">Responda diretamente pelo canal onde recebeu este link para agendar ou solicitar o pacote técnico sob NDA.</p>
       </div>
-      <p><strong>Cenário legal reproduzível (<code>examples/forensic-demo/run_demo.sh</code>):</strong> sinistro aberto em <code>2026-02-25</code>, suspensão documental de 7 dias (<code>05/03</code> a <code>12/03</code>), vencimento caindo no feriado de Sexta-feira Santa (<code>2026-04-03</code>) prorrogado pelo Art. 132, § 1º do CC para segunda-feira (<code>2026-04-06</code>). Custo honesto do gerador em CPU sem GPU: <code>~29 s</code> (<code>proof_bytes=663.353 B</code>); verificação pelo perito: <code>373,80 ms</code>.</p>
-      <div class="demo-box"><span class="demo-ok">[PASS] verdict=PASS claim=SIN-2026-DEMO-FORENSE-001 model=M4-DEMO-CAT clock_days=33 decadence=false proven_bits=123 verify_ms=373.80 v2_backend=wasm32</span>
-<span class="demo-ok">[PASS] dossier=OK forensic_dossier.json + forensic_dossier.md (Art. 86 Lei 15.040 + Art. 132 CC + Art. 20 LGPD)</span>
-<span class="demo-fail">[FRAUDE 1 — 1 bit em receipt.rid]        BLOQUEADO: FAIL | WASM_SEAL_ERR</span>
-<span class="demo-fail">[FRAUDE 2 — 1 bit em clock_evidence]     BLOQUEADO: FAIL | WASM_SEAL_ERR</span>
-<span class="demo-fail">[FRAUDE 3 — 1 bit em stark_proof.bin]    BLOQUEADO: FAIL | WASM_SEAL_ERR</span></div>
+    </div>
+  </section>
 
-      <details class="dossier-details">
-        <summary>Ver exemplo sanitizado de saída real do laudo pericial (forensic_dossier.md)</summary>
-        <pre class="dossier-pre"># Laudo Pericial Técnico — RID-E1
-
-- Veredito Criptográfico (rid-audit): PASS (wasm32-sandbox-v2)
-- Protocolo do Sinistro/Decisão: SIN-2026-EXEMPLO-APRESENTACAO-001
-- Perfil Jurisdicional: BR-LEI-15040-2024
-- Decisão Final / Motivo: código 200 / razão 10 (gbdt_flagged=false)
-
-1. Governança do Modelo e Privacidade (LGPD, Art. 20)
-- Modelo Aprovado (K_GOV): M4-LGB-EXEMPLO-APRESENTACAO (24 árvores, 6 features)
-- Perfil ZK-STARK: STARK-ZK-BLINDED-PROVEN-100B-V2 (sem expor pesos do modelo nem PII)
-- Revisão Humana (K_HUMAN): AnchoredTwoPhase em 2026-04-06
-  reviewer_id_sha256=eaabacb1899d2462dac90c133b3149983fc168d81f001943abfba4b43e334c61
-
-2. Relógio Legal Determinístico (Lei nº 15.040/2024, Art. 86 + Art. 132, § 1º CC)
-- Abertura -> Decisão: 2026-02-25 -> 2026-04-06
-- Vencimento Legal Final: 2026-04-06 (extended_by_non_business_day=true)
-- Dias Contáveis / Suspensos: 33 contáveis, 7 suspensos | Decadência: false
-- Suspensões / Feriados: 1 janela de suspensão, 1 feriado
-
-3. Cadeia de Custódia e Âncoras
-- Quórum de Testemunhas (RFC 6962): 2/3 (tree_size=1)
-  root=7a7681a465f766251c491567f331ffe0312f1918e677dac0a763995e341246a5
-- Âncora ICP-Brasil: icp_brasil_anchored=false
-
-4. Fronteira Probatória Honesta
-- Provado matematicamente: integridade do ColdPack, execução fiel sob ZK-STARK V2,
-  separação criptográfica de 4 papéis (K_GOV, K_OPS, K_HUMAN, K_WITNESS),
-  relógio legal determinístico e checkpoint de testemunhas.
-- Fora do escopo isolado: veracidade fática dos dados brutos anteriores ao ETL,
-  fé pública automática sem perito judicial e qualificação ICP-Brasil quando ausente.</pre>
-      </details>
-    </section>
-
-    <section id="limitacoes" class="honesty">
-      <h2>5. Limitações Declaradas e Fronteira de Maturidade (Leitura Obrigatória)</h2>
-      <p>Nenhum sistema se autocertifica. Ficam expressamente registradas as seis fronteiras medidas em <code>docs/evidence/E11_XBOM.json</code> (<code>trl_measured = 4</code>):</p>
-      <ul>
-        <li><strong>Maturidade <code>TRL-4</code>, ainda não <code>TRL-5</code>:</strong> a custódia persistente PKCS#11 (v2.40 e ABI v3.2) e o isolamento em 6 tokens foram testados em sala limpa com <code>SoftHSMv2</code>. Ainda não houve execução em módulo HSM físico de silício (<code>physical_hsm_pkcs11_integrated = false</code>).</li>
-        <li><strong>Sem auditoria independente externa concluída:</strong> todas as provas e os 54 testes são reproduzíveis por terceiros (<code>--locked</code>), mas não houve auditoria externa formal (<code>external_third_party_audit_completed = false</code>).</li>
-        <li><strong>Integridade computacional ≠ verdade material dos dados:</strong> prova que <em>o modelo aprovado A, sobre as entradas comprometidas X, produziu o resultado Y no prazo Z</em>. Não audita veracidade factual dos dados de entrada nem substitui governança atuarial ou auditoria de viés.</li>
-        <li><strong>Prova técnica determinística, complementar à fé pública:</strong> atua em conjunto com carimbo do tempo/assinatura qualificada ICP-Brasil (MP 2.200-2) quando exigidos por norma ou contrato (âncora opcional <code>--icp-doc-hash</code>).</li>
-        <li><strong>Backend ZK-STARK pré-1.0:</strong> utiliza biblioteca open-source fixada por hash em <code>Plonky3 0.9.0-rc.2</code>, exigindo cláusula contratual para atualização planejada de suíte preservando verificação de pacotes antigos.</li>
-        <li><strong>Escopo de modelos:</strong> validado para modelos tabulares de árvores de decisão (<strong>XGBoost</strong> e <strong>LightGBM</strong>, incluindo variáveis categóricas até 256 categorias) — não cobre redes neurais profundas nem LLMs.</li>
-      </ul>
-    </section>
-
-    <section id="contato">
-      <h2>6. Trilha de Evidências Congeladas e Próximos Passos</h2>
-      <p class="scroll-hint">Deslize horizontalmente para ver toda a tabela →</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Marco</th>
-              <th>Escopo Comprovado</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>E1..E10</strong> (<code>v1.5.0-e10-pass</code>)</td>
-              <td>Núcleo <code>#![no_std]</code>, Miri/Kani 14/14, ZK-STARK V2 <code>HidingFriPcs</code>, <code>rid-audit --wasm-v2</code>, LightGBM categórico real M4, <code>F1..F50</code>.</td>
-              <td><span class="pill ok">TESTADO · Congelado</span></td>
-            </tr>
-            <tr>
-              <td><strong>E11</strong> (<code>v1.6.0-e11-pass</code>)</td>
-              <td>HSM persistente PKCS#11 v2.40/v3.2, <code>hsm-selftest</code>, laudo <code>rid-dossier</code> fora da TCB, topologia <code>MULTI_PROCESS_SEPARATED</code> (6 tokens / 6 processos), trava efêmera, <code>F51..F54</code>.</td>
-              <td><span class="pill ok">TESTADO · Atual</span></td>
-            </tr>
-            <tr>
-              <td><strong>E12 (TRL-5)</strong></td>
-              <td>Bancada em <strong>HSM físico real</strong> (<code>hsm-selftest CLEAN</code> + <em>power-cycle</em> + emissão multi-processo) e preparação para auditoria externa independente.</td>
-              <td><span class="pill fail">Pendente (Hardware)</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="nda-box">
-        <h3>Próximos Passos &amp; Verificação sob NDA</h3>
-        <ol>
-          <li><strong>Envio do Laudo Pericial em PDF:</strong> remessa do exemplar completo (<code>forensic_dossier.pdf</code>) e da especificação de governança para avaliação jurídica e técnica.</li>
-          <li><strong>Demonstração ao vivo da auditoria offline em <code>wasm32</code>:</strong> verificação em tempo real do <code>ColdPack</code> sem chave privada e injeção ao vivo de fraude de 1 bit para comprovação do bloqueio <em>fail-closed</em>.</li>
-          <li><strong>Acesso à reprodução em sala limpa sob NDA bilateral:</strong> validação completa dos 54 gates adversariais (<code>--locked</code>) e da cadeia imutável de X-BOMs (<code>E1..E11</code>).</li>
-        </ol>
-        <p class="nda-note">Para solicitar qualquer uma das etapas acima, responda diretamente pelo canal onde este link foi compartilhado.</p>
-      </div>
-    </section>
-
-    <footer>
-      <strong>RID-E1 · Referência <code>v1.6.0-e11-pass</code> (<code>ed7cbbe</code>) · X-BOM E11 SHA-256: <code class="sha-abbr" title="3ac392aa908fee34fb079fec820e366e5adf5e1174ad13cd4ab75b8d67178556">3ac392aa...7178556</code></strong><br />
-      Código-fonte mantido sob regime de segredo industrial. Verificação completa e reprodução em sala limpa disponíveis sob NDA bilateral.
-    </footer>
-  </div>
+  <footer>
+    <div class="container">
+      RID-E1 · Registro Imutável de Decisão para Seguros · Apresentação executiva · Detalhamento técnico reservado sob NDA.
+    </div>
+  </footer>
 </body>
 </html>
